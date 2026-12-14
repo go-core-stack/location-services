@@ -64,7 +64,7 @@ func (s *IpLocationServer) GetLocation(ctx context.Context, req *api.LocationReq
 	}
 	if err != nil || entry == nil || entry.Location == nil || (entry.Updated+CacheTimeOut < now) {
 		log.Printf("performing request for IP: %s", ip)
-		data, err := s.ipInfoClient.GetIPInfo(ip)
+		data, err := s.ipInfoClient.GetIPInfo(ctx, ip)
 		if err != nil {
 			return nil, status.Errorf(codes.Internal, "failed to get IP info: %v", err)
 		}
